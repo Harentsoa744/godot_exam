@@ -1,0 +1,66 @@
+{
+  "carte_intro": {
+    "nom": "Narrateur",
+    "lignes": [
+      "Cette nuit, un lémurien a été volé. Trois témoins ont suivi sa piste.",
+      "Tu pars du camp. Rejoins le marché avec les flèches ou ZQSD. Approche le marchand et appuie sur Entrée."
+    ]
+  },
+  "marche_arrivee": {
+    "nom": "Marchand",
+    "lignes": [
+      "Une cage a été abandonnée près de mon étal. Traverse le plancher fragile pour la récupérer."
+    ]
+  },
+  "marche_rado": {
+    "nom": "Marchand",
+    "lignes": [
+      "Une cage a été abandonnée près de mon étal. Traverse le plancher fragile pour la récupérer."
+    ]
+  },
+  "marche_rado_apres": {
+    "nom": "Marchand",
+    "lignes": [
+      "Ce tissu rouge à deux rayures jaunes était accroché à la cage. Le porteur a fui vers la rivière."
+    ],
+    "donne_objet": "Tissu rayé"
+  },
+  "riviere_arrivee": {
+    "nom": "Pêcheur",
+    "lignes": [
+      "Près du pont, un médaillon est tombé dans le courant. Suis les objets à la dérive !"
+    ]
+  },
+  "riviere_soa": {
+    "nom": "Pêcheur",
+    "lignes": [
+      "Près du pont, un médaillon est tombé dans le courant. Suis les objets à la dérive !"
+    ]
+  },
+  "riviere_soa_apres": {
+    "nom": "Pêcheur",
+    "lignes": [
+      "Ce médaillon appartient à la personne que j’ai vue courir vers la colline."
+    ],
+    "donne_objet": "Médaillon"
+  },
+  "colline_arrivee": {
+    "nom": "Escaladeur",
+    "lignes": [
+      "Un papier est tombé sur le sentier. Saute les obstacles pour le rattraper !"
+    ]
+  },
+  "colline_tojo": {
+    "nom": "Escaladeur",
+    "lignes": [
+      "Un papier est tombé sur le sentier. Saute les obstacles pour le rattraper !"
+    ]
+  },
+  "colline_tojo_apres": {
+    "nom": "Escaladeur",
+    "lignes": [
+      "Le papier indique le vieux refuge. Suis le chemin jusqu’à la porte."
+    ],
+    "donne_objet": "Plan du refuge"
+  }
+}

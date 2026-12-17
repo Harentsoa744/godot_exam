@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+
+[ext_resource type="Texture2D" path="res://art/riviere.png" id="fond"]
+
+[node name="LieuRiviere" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "riviere"
+titre = "La rivière"
+couleur_fond = Color(0.839, 0.918, 0.949, 1)
+dialogue_arrivee = ""
+minijeu_scene = "res://scenes/minijeux/esquive.tscn"
+minijeu_nom = "esquive"
+
+[node name="Decor" type="Sprite2D" parent="."]
+texture = ExtResource("fond")
+centered = false
+z_index = -10
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(600, 505)
+
+[node name="Retour" parent="." instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisRiviere"
+libelle = "Retour à la carte"
+taille = Vector2(260, 90)
+
+[node name="PnjSoa" parent="." instance=ExtResource("3")]
+position = Vector2(695, 206)
+apparence = "pecheur"
+nom_affiche = "Soa"
+dialogue_id = "riviere_soa"
+dialogue_apres = "riviere_soa_apres"
+drapeau_apres = "minijeu_esquive_reussi"
+couleur = Color(0.180, 0.525, 0.671, 1)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(600, 505)
