@@ -47,13 +47,13 @@
   "colline_arrivee": {
     "nom": "Escaladeur",
     "lignes": [
-      "Un papier est tombé sur le sentier. Saute les obstacles pour le rattraper !"
+      "Le voleur monte la garde près d’un papier. Avance seulement quand il a le dos tourné !"
     ]
   },
   "colline_tojo": {
     "nom": "Escaladeur",
     "lignes": [
-      "Un papier est tombé sur le sentier. Saute les obstacles pour le rattraper !"
+      "Le voleur monte la garde près d’un papier. Avance seulement quand il a le dos tourné !"
     ]
   },
   "colline_tojo_apres": {

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
 
 [ext_resource type="Texture2D" path="res://art/colline.png" id="fond"]
+[ext_resource type="AudioStream" path="res://sons/marche.mp3" id="son_marche"]
 
 [node name="LieuColline" type="Node2D"]
 script = ExtResource("1")
@@ -51,3 +52,7 @@ libelle = "Refuge"
 destination = "res://scenes/fin.tscn"
 drapeau_requis = "minijeu_runner_reussi"
 message_bloque = "Retrouve le papier avant d’entrer."
+
+[node name="Ambiance" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("son_marche")
+autoplay = true
