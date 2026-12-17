@@ -1,61 +1,56 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://drg2i13hay5r0"]
 
-[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="Script" uid="uid://qv1bw5kob38d" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://prl3m0ntr6ga" path="res://art/carte.png" id="fond"]
 
-[ext_resource type="Texture2D" path="res://art/carte.png" id="fond"]
-
-[node name="Carte" type="Node2D"]
+[node name="Carte" type="Node2D" unique_id=1585159603]
 script = ExtResource("1")
 nom_lieu = "carte"
 titre = "La carte"
 couleur_fond = Color(0.953, 0.937, 0.902, 1)
 dialogue_arrivee = "carte_intro"
 
-[node name="Decor" type="Sprite2D" parent="."]
+[node name="Decor" type="Sprite2D" parent="." unique_id=430846689]
+z_index = -10
 texture = ExtResource("fond")
 centered = false
-z_index = -10
 
-[node name="Depart" type="Marker2D" parent="."]
+[node name="Depart" type="Marker2D" parent="." unique_id=1068797426]
 position = Vector2(620, 668)
 
-[node name="DepuisMarche" type="Marker2D" parent="."]
+[node name="DepuisMarche" type="Marker2D" parent="." unique_id=906569473]
 position = Vector2(184, 532)
 
-[node name="DepuisRiviere" type="Marker2D" parent="."]
+[node name="DepuisRiviere" type="Marker2D" parent="." unique_id=2125807468]
 position = Vector2(619, 602)
 
-[node name="DepuisColline" type="Marker2D" parent="."]
+[node name="DepuisColline" type="Marker2D" parent="." unique_id=1053577578]
 position = Vector2(1120, 390)
 
-[node name="SortieMarche" parent="." instance=ExtResource("3")]
+[node name="SortieMarche" parent="." unique_id=1705983521 instance=ExtResource("3")]
 position = Vector2(184, 465)
 destination = "res://scenes/lieu_1_marche.tscn"
-point_arrivee = "Depart"
 libelle = "Marché"
-drapeau_requis = ""
 message_bloque = "Le marché t'attend."
 taille = Vector2(120, 68)
 
-[node name="SortieRiviere" parent="." instance=ExtResource("3")]
+[node name="SortieRiviere" parent="." unique_id=553052145 instance=ExtResource("3")]
 position = Vector2(619, 543)
 destination = "res://scenes/lieu_2_riviere.tscn"
-point_arrivee = "Depart"
 libelle = "Rivière"
 drapeau_requis = "minijeu_clicker_reussi"
 message_bloque = "Il faut d'abord aider Rado au marché."
 taille = Vector2(120, 68)
 
-[node name="SortieColline" parent="." instance=ExtResource("3")]
+[node name="SortieColline" parent="." unique_id=25655278 instance=ExtResource("3")]
 position = Vector2(1120, 323)
 destination = "res://scenes/lieu_3_colline.tscn"
-point_arrivee = "Depart"
 libelle = "Colline"
 drapeau_requis = "minijeu_esquive_reussi"
 message_bloque = "Il faut d'abord aider Soa à la rivière."
 taille = Vector2(120, 68)
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=835199064 instance=ExtResource("2")]
 position = Vector2(620, 668)

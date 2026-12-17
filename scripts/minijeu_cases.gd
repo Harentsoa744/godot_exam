@@ -7,7 +7,7 @@ const LIGNES := 7
 const TAILLE := 80.0
 const ORIGINE := Vector2(120, 104)
 const DUREE := 30.0
-const DELAI_CHUTE := 0.7   # secondes entre le rouge et la disparition
+const DELAI_CHUTE := 1.0   # secondes entre le rouge et la disparition
 const VITESSE := 260.0
 const CONSIGNE := "Déplace-toi avec les flèches ou ZQSD. Chaque planche touchée devient rouge puis tombe.\nTiens 30 secondes sans tomber."
 
