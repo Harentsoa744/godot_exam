@@ -38,3 +38,6 @@ Le voleur affiche son portrait animé au-dessus du parchemin pendant son aveu au
 
 ## Version 8
 Le défi du marché n’est plus un Clicker : c’est le jeu des planches qui tombent (scripts/minijeu_cases.gd). Chaque planche touchée devient rouge puis disparaît ; il faut tenir 30 secondes. La scène clicker.tscn et le nom interne « clicker » sont conservés pour garder la progression.
+
+## Version 8
+Le Clicker du marché devient « La réserve du marché » : les planches touchées tombent ; il faut ramasser le gant, le masque et le levier, puis atteindre la cage.

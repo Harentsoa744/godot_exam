@@ -1,21 +1,24 @@
 extends Minijeu
-## Les planches qui tombent : chaque planche touchée devient rouge puis disparaît.
-## Il faut rester debout jusqu'à la fin du chrono.
+## La réserve du marché : chaque planche touchée devient rouge puis disparaît.
+## Il faut ramasser les trois preuves du voleur, puis atteindre la cage.
 
 const COLONNES := 13
 const LIGNES := 7
 const TAILLE := 80.0
 const ORIGINE := Vector2(120, 104)
-const DUREE := 30.0
-const DELAI_CHUTE := 1.0   # secondes entre le rouge et la disparition
+const PREUVES := ["gant", "masque", "levier"]
+const FRUITS := ["banane", "mangue", "tomate", "ananas"]
+const DELAI_CHUTE := 0.7   # secondes entre le rouge et la disparition
 const VITESSE := 260.0
-const CONSIGNE := "Déplace-toi avec les flèches ou ZQSD. Chaque planche touchée devient rouge puis tombe.\nTiens 30 secondes sans tomber."
+const CONSIGNE := "Flèches ou ZQSD. Chaque planche touchée devient rouge puis tombe.\nRamasse le gant, le masque et le levier, puis rejoins la cage."
 
 enum { INTACTE, ROUGE, TROU }
 
 var etats: Array[int] = []
 var chronos: Array[float] = []
-var temps := DUREE
+var objets := {}  # numéro de planche -> Sprite2D
+var preuves := 0
+var fruits := 0
 var actif := false
 var joueur := Sprite2D.new()
 var panneau := Panel.new()
@@ -31,9 +34,8 @@ var animation := 0.0
 func _ready() -> void:
 	add_child(audio)
 	var decor := Sprite2D.new()
-	decor.texture = load("res://art/fond_clicker.png")
+	decor.texture = load("res://art/fond_cases.png")
 	decor.centered = false
-	decor.modulate = Color(0.75, 0.75, 0.75)
 	add_child(decor)
 
 	etats.resize(COLONNES * LIGNES)
@@ -49,6 +51,13 @@ func _ready() -> void:
 	# Départ au centre de la planche du milieu.
 	joueur.position = ORIGINE + Vector2(6.5, 3.5) * TAILLE
 	joueur.offset = Vector2(0, -24)  # les pieds sont à la position du joueur
+	# Les preuves sont réparties dans trois coins, les fruits ailleurs.
+	var coins := [0, COLONNES - 1, (LIGNES - 1) * COLONNES, LIGNES * COLONNES - 1]
+	coins.shuffle()
+	for i in PREUVES.size():
+		_poser_objet(coins[i], PREUVES[i])
+	for i in 6:
+		_poser_objet(_case_libre(), FRUITS.pick_random())
 	add_child(joueur)
 
 	add_child(compteur)
@@ -56,7 +65,7 @@ func _ready() -> void:
 	compteur.add_theme_font_size_override("font_size", 30)
 	compteur.add_theme_constant_override("outline_size", 8)
 	compteur.add_theme_color_override("font_outline_color", Color.BLACK)
-	compteur.text = "%d s" % int(DUREE)
+	_maj_compteur()
 
 	add_child(panneau)
 	panneau.z_index = 5
@@ -69,7 +78,7 @@ func _ready() -> void:
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	info.add_theme_font_size_override("font_size", 24)
-	info.text = "Retrouver la cage\n\n" + CONSIGNE
+	info.text = "La réserve du marché\n\n" + CONSIGNE
 	panneau.add_child(illustration)
 	illustration.position = Vector2(455, 220)
 	panneau.add_child(bouton)
@@ -100,9 +109,11 @@ func _dessiner_planches() -> void:
 		var coin := ORIGINE + Vector2(i % COLONNES, i / COLONNES) * TAILLE
 		var bois := Color("b9854c") if etats[i] == INTACTE else Color("d63b2f")
 		planches.draw_rect(Rect2(coin + Vector2(3, 3), Vector2(74, 74)), bois)
-		for k in [1, 2]:
-			planches.draw_line(coin + Vector2(3, 3 + k * 25), coin + Vector2(77, 3 + k * 25), bois.darkened(0.3), 2.0)
-		planches.draw_rect(Rect2(coin + Vector2(3, 3), Vector2(74, 74)), bois.darkened(0.45), false, 3.0)
+		var ombre := bois.darkened(0.35)
+		planches.draw_line(coin + Vector2(10, 70), coin + Vector2(70, 10), ombre, 8.0)
+		planches.draw_rect(Rect2(coin + Vector2(7, 7), Vector2(66, 66)), ombre, false, 7.0)
+		for clou in [Vector2(8, 8), Vector2(72, 8), Vector2(8, 72), Vector2(72, 72)]:
+			planches.draw_circle(coin + clou, 2.5, Color("2b1a10"))
 
 
 ## Numéro de la planche située sous une position.
@@ -115,8 +126,6 @@ func _case_sous(pos: Vector2) -> int:
 func _physics_process(delta: float) -> void:
 	if not actif:
 		return
-	temps = maxf(0.0, temps - delta)
-
 	var direction := Input.get_vector("gauche", "droite", "haut", "bas")
 	var limite := ORIGINE + Vector2(COLONNES, LIGNES) * TAILLE
 	joueur.position = (joueur.position + direction * VITESSE * delta).clamp(ORIGINE + Vector2.ONE, limite - Vector2.ONE)
@@ -133,12 +142,60 @@ func _physics_process(delta: float) -> void:
 	if etats[sous] == INTACTE:
 		etats[sous] = ROUGE
 	planches.queue_redraw()
-	compteur.text = "%d s" % ceili(temps)
 
 	if etats[sous] == TROU:
 		_conclure(false)
-	elif temps <= 0.0:
+	elif objets.has(sous):
+		_ramasser(sous)
+
+
+func _poser_objet(case_objet: int, nom: String) -> void:
+	var objet := Sprite2D.new()
+	objet.texture = load("res://art/" + nom + ".png")
+	objet.scale = Vector2.ONE * (60.0 / maxf(objet.texture.get_width(), objet.texture.get_height()))
+	objet.position = ORIGINE + Vector2(case_objet % COLONNES + 0.5, case_objet / COLONNES + 0.5) * TAILLE
+	objet.set_meta("nom", nom)
+	add_child(objet)
+	objets[case_objet] = objet
+
+
+## Une planche intacte, sans objet et différente de celle du joueur.
+func _case_libre() -> int:
+	var libres: Array[int] = []
+	for i in etats.size():
+		if etats[i] == INTACTE and not objets.has(i) and i != _case_sous(joueur.position):
+			libres.append(i)
+	return -1 if libres.is_empty() else libres.pick_random()
+
+
+func _ramasser(case_objet: int) -> void:
+	var nom: String = objets[case_objet].get_meta("nom")
+	objets[case_objet].queue_free()
+	objets.erase(case_objet)
+	if nom == "cage":
 		_conclure(true)
+		return
+	_jouer_son("bonus")
+	if nom in PREUVES:
+		preuves += 1
+		if preuves == PREUVES.size():
+			var case_cage := _case_libre()
+			if case_cage >= 0:
+				_poser_objet(case_cage, "cage")
+	else:
+		fruits += 1
+	_maj_compteur()
+
+
+func _maj_compteur() -> void:
+	compteur.text = "Preuves %d / 3     Fruits %d" % [preuves, fruits]
+	if preuves == PREUVES.size():
+		compteur.text += "     Rejoins la cage !"
+
+
+func _jouer_son(nom: String) -> void:
+	audio.stream = load("res://sons/" + nom + ".wav")
+	audio.play()
 
 
 ## Planche de sprites : une ligne par direction (bas, gauche, droite, haut).
@@ -160,11 +217,9 @@ func _conclure(reussi: bool) -> void:
 		return
 	_termine = true
 	actif = false
-	audio.stream = load("res://sons/victoire.wav" if reussi else "res://sons/echec.wav")
-	audio.play()
-	var tenu := int(DUREE - temps)
-	GameState.enregistrer_minijeu(nom_minijeu, reussi, tenu)
-	fini.emit(reussi, tenu)
+	_jouer_son("victoire" if reussi else "echec")
+	GameState.enregistrer_minijeu(nom_minijeu, reussi, fruits)
+	fini.emit(reussi, fruits)
 	if reussi:
 		GameState.ajouter_objet("Tissu rayé")
 		info.text = "Cage retrouvée ! Un tissu rayé est accroché à la porte."
@@ -172,6 +227,6 @@ func _conclure(reussi: bool) -> void:
 		bouton.text = "Continuer"
 	else:
 		joueur.hide()
-		info.text = "Tu es tombé après %d secondes.\n\n%s" % [tenu, CONSIGNE]
+		info.text = "Tu es tombé !\n\n" + CONSIGNE
 		bouton.text = "Recommencer"
 	panneau.show()
