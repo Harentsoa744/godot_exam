@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
 [ext_resource type="Texture2D" uid="uid://prl3m0ntr6ga" path="res://art/carte.png" id="fond"]
+[ext_resource type="AudioStream" path="res://sons/intro.ogg" id="son_intro"]
 
 [node name="Carte" type="Node2D" unique_id=1585159603]
 script = ExtResource("1")
@@ -54,3 +55,7 @@ taille = Vector2(120, 68)
 
 [node name="Joueur" parent="." unique_id=835199064 instance=ExtResource("2")]
 position = Vector2(620, 668)
+
+[node name="Ambiance" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("son_intro")
+autoplay = true
