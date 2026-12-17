@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
 
 [ext_resource type="Texture2D" path="res://art/marche.png" id="fond"]
+[ext_resource type="AudioStream" path="res://sons/marche.mp3" id="son_marche"]
 
 [node name="LieuMarche" type="Node2D"]
 script = ExtResource("1")
@@ -43,3 +44,7 @@ couleur = Color(0.894, 0.341, 0.180, 1)
 
 [node name="Joueur" parent="." instance=ExtResource("2")]
 position = Vector2(540, 520)
+
+[node name="Ambiance" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("son_marche")
+autoplay = true

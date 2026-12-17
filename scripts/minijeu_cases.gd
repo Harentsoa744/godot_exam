@@ -8,7 +8,7 @@ const TAILLE := 80.0
 const ORIGINE := Vector2(120, 104)
 const PREUVES := ["gant", "masque", "levier"]
 const FRUITS := ["banane", "mangue", "tomate", "ananas"]
-const DELAI_CHUTE := 0.7   # secondes entre le rouge et la disparition
+const DELAI_CHUTE := 0.5   # secondes entre le rouge et la disparition
 const VITESSE := 260.0
 const CONSIGNE := "Flèches ou ZQSD. Chaque planche touchée devient rouge puis tombe.\nRamasse le gant, le masque et le levier, puis rejoins la cage."
 
@@ -27,12 +27,17 @@ var compteur := Label.new()
 var bouton := Button.new()
 var illustration := Sprite2D.new()
 var audio := AudioStreamPlayer.new()
+var musique := AudioStreamPlayer.new()
 var planches := Node2D.new()
 var animation := 0.0
 
 
 func _ready() -> void:
 	add_child(audio)
+	add_child(musique)
+	musique.stream = load("res://sons/planches.mp3")
+	musique.stream.loop = true
+	musique.volume_db = -10
 	var decor := Sprite2D.new()
 	decor.texture = load("res://art/fond_cases.png")
 	decor.centered = false
@@ -98,6 +103,7 @@ func _action() -> void:
 	else:
 		panneau.hide()
 		actif = true
+		musique.play()
 
 
 func _dessiner_planches() -> void:
@@ -217,7 +223,12 @@ func _conclure(reussi: bool) -> void:
 		return
 	_termine = true
 	actif = false
-	_jouer_son("victoire" if reussi else "echec")
+	musique.stop()
+	if reussi:
+		audio.stream = load("res://sons/victoire_marche.mp3")
+		audio.play()
+	else:
+		_jouer_son("echec")
 	GameState.enregistrer_minijeu(nom_minijeu, reussi, fruits)
 	fini.emit(reussi, fruits)
 	if reussi:

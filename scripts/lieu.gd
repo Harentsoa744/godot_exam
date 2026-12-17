@@ -27,6 +27,8 @@ var _label_hud: Label
 
 
 func _ready() -> void:
+	if has_node("Ambiance"):
+		$Ambiance.stream.loop = true
 	RenderingServer.set_default_clear_color(couleur_fond)
 	_creer_murs()
 	_creer_hud()
