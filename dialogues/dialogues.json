@@ -15,7 +15,7 @@
   "marche_rado": {
     "nom": "Marchand",
     "lignes": [
-      "Une cage a été abandonnée près de mon étal. Traverse le plancher fragile pour la récupérer."
+      "Le voleur s’est enfui par ma réserve, au plancher pourri. Retrouve ses affaires, puis sa cage !"
     ]
   },
   "marche_rado_apres": {
@@ -28,13 +28,13 @@
   "riviere_arrivee": {
     "nom": "Pêcheur",
     "lignes": [
-      "Près du pont, un médaillon est tombé dans le courant. Suis les objets à la dérive !"
+      "Le voleur a laissé tomber un médaillon sur l’autre rive. Traverse en sautant de rondin en rondin !"
     ]
   },
   "riviere_soa": {
     "nom": "Pêcheur",
     "lignes": [
-      "Près du pont, un médaillon est tombé dans le courant. Suis les objets à la dérive !"
+      "Le voleur a laissé tomber un médaillon sur l’autre rive. Traverse en sautant de rondin en rondin !"
     ]
   },
   "riviere_soa_apres": {

@@ -28,7 +28,11 @@ var _label_hud: Label
 
 func _ready() -> void:
 	if has_node("Ambiance"):
-		$Ambiance.stream.loop = true
+		var ambiance: AudioStreamPlayer = $Ambiance
+		if "loop" in ambiance.stream:
+			ambiance.stream.loop = true   # MP3 et OGG
+		else:
+			ambiance.finished.connect(ambiance.play)   # WAV : on relance à la fin
 	RenderingServer.set_default_clear_color(couleur_fond)
 	_creer_murs()
 	_creer_hud()

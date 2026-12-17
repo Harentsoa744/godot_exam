@@ -225,7 +225,7 @@ func _conclure(reussi: bool) -> void:
 	actif = false
 	musique.stop()
 	if reussi:
-		audio.stream = load("res://sons/victoire_marche.mp3")
+		audio.stream = load("res://sons/victoire_marche.wav")
 		audio.play()
 	else:
 		_jouer_son("echec")
