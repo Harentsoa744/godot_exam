@@ -1,8 +1,76 @@
-[gd_scene format=3 uid="uid://dm2monhlpo378"]
+[gd_scene format=3 uid="uid://c01huidqjkewa"]
 
-[ext_resource type="Script" uid="uid://bbbrofb1u0xxs" path="res://scripts/accueil.gd" id="1"]
+[ext_resource type="Script" uid="uid://7ra81i7tk0v5" path="res://scenes/accueil.gd" id="1_u3a2a"]
+[ext_resource type="Texture2D" uid="uid://f0fnhe1nfs1x" path="res://art/fond_accueil.png" id="2_hkrh3"]
 
-[node name="Accueil" type="Control" unique_id=549018789]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.188235, 0.164706, 0.129412, 0.929412)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="ChoixDifficulte" type="Control" unique_id=1113245043]
 layout_mode = 3
-anchors_preset = 0
-script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u3a2a")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1582312897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hkrh3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Panneau" type="PanelContainer" parent="." unique_id=2056328104]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -238.0
+offset_top = -142.0
+offset_right = 238.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panneau" unique_id=258967206]
+layout_mode = 2
+
+[node name="Titre" type="Label" parent="Panneau/VBoxContainer" unique_id=732364342]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Choisis ta difficulté"
+horizontal_alignment = 1
+
+[node name="LigneBoutons" type="HBoxContainer" parent="Panneau/VBoxContainer" unique_id=1193731682]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BoutonNormale" type="Button" parent="Panneau/VBoxContainer/LigneBoutons" unique_id=1106308312]
+custom_minimum_size = Vector2(190, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Normale"
+
+[node name="BoutonDifficile" type="Button" parent="Panneau/VBoxContainer/LigneBoutons" unique_id=653595875]
+custom_minimum_size = Vector2(190, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Difficile"
