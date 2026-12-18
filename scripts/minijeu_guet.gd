@@ -35,6 +35,9 @@ var _duree_regard := 0.0
 @onready var musique: AudioStreamPlayer = $Musique
 
 
+var _titre_label: Label
+
+
 func _ready() -> void:
 	chances = chances_depart
 	temps = duree
@@ -44,7 +47,8 @@ func _ready() -> void:
 
 	preparer_gravier()
 	consigne = "Avance avec → ou Espace. Arrête-toi quand le voleur regarde.\nSur les cailloux, maintiens aussi Maj pour marcher doucement.\nCourir ou rester longtemps fait monter le bruit."
-	info.text = titre + "\n\n" + consigne
+	_titre_label = Style.ajouter_titre(info, titre, Style.ORANGE)
+	info.text = consigne
 	bouton.pressed.connect(_action)
 	_maj_affichage()
 
@@ -138,13 +142,15 @@ func _conclure(reussi: bool) -> void:
 	_jouer_son("victoire" if reussi else "echec")
 	GameState.enregistrer_minijeu(nom_minijeu, reussi, chances)
 	fini.emit(reussi, chances)
+	_titre_label.text = "Bravo !" if reussi else ""
 	if reussi:
 		papier.hide()
 		GameState.ajouter_objet("Plan du refuge")
 		info.text = "Papier en main ! Rapporte le plan à l’escaladeur."
 		bouton.text = "Continuer"
 	else:
-		info.text = "Le voleur t'a échappé !\n\n" + consigne
+		_titre_label.text = "Le voleur t'a échappé !"
+		info.text = consigne
 		bouton.text = "Recommencer"
 	panneau.show()
 	accent(info)

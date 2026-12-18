@@ -24,6 +24,7 @@ extends Node2D
 @export var taille_ecran := Vector2(1280, 720)
 
 var _label_hud: Label
+var _label_objets: Label
 
 
 func _ready() -> void:
@@ -105,20 +106,25 @@ func _creer_hud() -> void:
 	var couche := CanvasLayer.new()
 	couche.layer = 10
 	add_child(couche)
+	var boite := VBoxContainer.new()
+	boite.position = Vector2(24, 12)
+	couche.add_child(boite)
 	_label_hud = Label.new()
-	_label_hud.position = Vector2(24, 16)
-	_label_hud.add_theme_font_size_override("font_size", 22)
-	_label_hud.add_theme_color_override("font_color", Color("222E76"))
-	couche.add_child(_label_hud)
+	var couleur := Style.JAUNE if nom_lieu in ["carte", "riviere"] else Style.ORANGE
+	Style.appliquer_titre(_label_hud, couleur, 34)
+	boite.add_child(_label_hud)
+	_label_objets = Label.new()
+	_label_objets.add_theme_font_size_override("font_size", 20)
+	_label_objets.add_theme_color_override("font_color", Style.BLEU)
+	boite.add_child(_label_objets)
 	_maj_hud()
 
 
 func _maj_hud() -> void:
 	var objets := ", ".join(PackedStringArray(GameState.inventaire))
-	var texte := titre
-	if objets != "":
-		texte += "   |   Objets : " + objets
-	_label_hud.text = texte
+	_label_hud.text = titre
+	_label_objets.visible = objets != ""
+	_label_objets.text = "Objets : " + objets
 
 
 func _on_objet_ajoute(_nom: String) -> void:

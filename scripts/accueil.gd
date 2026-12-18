@@ -25,7 +25,7 @@ func _ready() -> void:
 	var titre := Label.new()
 	titre.text = "Choisis ta difficulté"
 	titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titre.add_theme_font_size_override("font_size",25)
+	Style.appliquer_titre(titre,Style.JAUNE,28)
 	boite.add_child(titre)
 	var ligne := HBoxContainer.new()
 	ligne.alignment = BoxContainer.ALIGNMENT_CENTER

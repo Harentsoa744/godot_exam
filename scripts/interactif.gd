@@ -29,7 +29,7 @@ func _draw() -> void:
 
 
 func _dessiner_texte(texte: String, position_texte: Vector2) -> void:
-	draw_string(ThemeDB.fallback_font, position_texte - Vector2(60, 0), texte,
+	draw_string(Style.police(), position_texte - Vector2(60, 0), texte,
 			HORIZONTAL_ALIGNMENT_CENTER, 120, 18, Color("222E76"))
 
 
@@ -37,4 +37,4 @@ func _dessiner_invite() -> void:
 	if proche and not Dialogue.actif:
 		draw_rect(Rect2(-34,-83,68,26), Color("69432c"))
 		draw_rect(Rect2(-32,-81,64,22), Color("ffe9b8"))
-		draw_string(ThemeDB.fallback_font,Vector2(-32,-64),"Entrée",HORIZONTAL_ALIGNMENT_CENTER,64,16,Color("39291e"))
+		draw_string(Style.police(),Vector2(-32,-64),"Entrée",HORIZONTAL_ALIGNMENT_CENTER,64,16,Color("39291e"))

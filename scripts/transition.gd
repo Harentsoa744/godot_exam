@@ -9,6 +9,7 @@ var _rideau: ColorRect
 
 
 func _ready() -> void:
+	Style.installer(get_tree())
 	layer = 100
 	_rideau = ColorRect.new()
 	_rideau.color = Color("222E76")

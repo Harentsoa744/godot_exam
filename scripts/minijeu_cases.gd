@@ -36,6 +36,9 @@ var _origine := Vector2.ZERO
 @onready var musique: AudioStreamPlayer = $Musique
 
 
+var _titre_label: Label
+
+
 func _ready() -> void:
 	musique.stream.loop = true
 
@@ -61,7 +64,8 @@ func _ready() -> void:
 	consigne += "\nAprès 5 s, seule ta lampe éclaire le sol."
 	if GameState.difficile:
 		consigne += " Les planches jaunes vont tomber !"
-	info.text = titre + "\n\n" + consigne
+	_titre_label = Style.ajouter_titre(info, titre, Style.ORANGE)
+	info.text = consigne
 	bouton.pressed.connect(_action)
 
 
@@ -74,8 +78,33 @@ func _action() -> void:
 			get_tree().reload_current_scene()
 	else:
 		panneau.hide()
+		await _compte_a_rebours()
 		actif = true
 		musique.play()
+
+
+## Affiche 3, 2, 1, Go ! au centre de l'écran avant le début de la partie.
+func _compte_a_rebours() -> void:
+	var couche := CanvasLayer.new()
+	couche.layer = 20
+	add_child(couche)
+	var chiffre := Label.new()
+	couche.add_child(chiffre)
+	chiffre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	chiffre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	chiffre.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	chiffre.pivot_offset = get_viewport_rect().size / 2
+	for texte in ["3", "2", "1", "Go !"]:
+		var dernier: bool = texte == "Go !"
+		Style.appliquer_titre(chiffre, Style.ORANGE if dernier else Style.JAUNE, 110 if dernier else 160)
+		chiffre.add_theme_constant_override("outline_size", 16)
+		chiffre.text = texte
+		chiffre.scale = Vector2.ONE * 1.6
+		chiffre.create_tween().tween_property(chiffre, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if dernier:
+			_jouer_son("bonus")
+		await get_tree().create_timer(0.8).timeout
+	couche.queue_free()
 
 
 ## Numéro de la planche située sous une position.
@@ -178,6 +207,7 @@ func _conclure(reussi: bool) -> void:
 	_jouer_son("victoire_marche" if reussi else "echec")
 	GameState.enregistrer_minijeu(nom_minijeu, reussi, fruits)
 	fini.emit(reussi, fruits)
+	_titre_label.text = "Bravo !" if reussi else ""
 	if reussi:
 		GameState.ajouter_objet("Cage")
 		GameState.ajouter_objet("Tissu rayé")
@@ -186,7 +216,8 @@ func _conclure(reussi: bool) -> void:
 		bouton.text = "Continuer"
 	else:
 		joueur.hide()
-		info.text = "Tu es tombé !\n\n" + consigne
+		_titre_label.text = "Tu es tombé !"
+		info.text = consigne
 		bouton.text = "Recommencer"
 	panneau.show()
 	accent(info)

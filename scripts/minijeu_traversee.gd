@@ -42,6 +42,9 @@ var _pos_medaillon := Vector2.ZERO
 @onready var musique: AudioStreamPlayer = $Musique
 
 
+var _titre_label: Label
+
+
 func _ready() -> void:
 	chances = chances_depart
 	temps = duree
@@ -58,7 +61,8 @@ func _ready() -> void:
 
 	if GameState.difficile:
 		consigne += "\nSeul le bout doré, en haut de chaque rondin, te porte."
-	info.text = titre + "\n\n" + consigne
+	_titre_label = Style.ajouter_titre(info, titre, Style.JAUNE)
+	info.text = consigne
 	bouton.pressed.connect(_action)
 	_maj_compteur()
 
@@ -188,6 +192,7 @@ func _conclure(reussi: bool) -> void:
 	_jouer_son("victoire" if reussi else "echec")
 	GameState.enregistrer_minijeu(nom_minijeu, reussi, chances)
 	fini.emit(reussi, chances)
+	_titre_label.text = "Bravo !" if reussi else ""
 	if reussi:
 		GameState.ajouter_objet("Médaillon")
 		info.text = "Rapporte le médaillon au pêcheur !"
@@ -195,7 +200,8 @@ func _conclure(reussi: bool) -> void:
 		bouton.text = "Continuer"
 	else:
 		joueur.hide()
-		info.text = "La rivière t'a vaincu !\n\n" + consigne
+		_titre_label.text = "La rivière t'a vaincu !"
+		info.text = consigne
 		bouton.text = "Recommencer"
 	panneau.show()
 	accent(info)

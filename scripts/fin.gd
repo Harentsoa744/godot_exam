@@ -47,7 +47,7 @@ func afficher_bilan(or_obtenu: bool) -> void:
 	var titre := Label.new()
 	titre.text = "Les retrouvailles au grand baobab" if or_obtenu else "Lémurien libéré !"
 	titre.position = Vector2(34,20)
-	titre.add_theme_font_size_override("font_size",34)
+	Style.appliquer_titre(titre,Style.JAUNE,34)
 	fond.add_child(titre)
 	var rang := GameState.medaille()
 	var couleur: Color = {"Or":Color("f3c34d"),"Argent":Color("c4d4dc"),"Bronze":Color("ca8958")}[rang]
