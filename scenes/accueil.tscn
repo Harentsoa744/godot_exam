@@ -1,6 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dm2monhlpo378"]
 
-[ext_resource type="Script" path="res://scripts/accueil.gd" id="1"]
+[ext_resource type="Script" uid="uid://bbbrofb1u0xxs" path="res://scripts/accueil.gd" id="1"]
 
-[node name="Accueil" type="Control"]
+[node name="Accueil" type="Control" unique_id=549018789]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1")
