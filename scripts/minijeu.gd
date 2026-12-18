@@ -62,3 +62,25 @@ func _afficher_resultat(reussi: bool, score: int) -> void:
 	texte.add_theme_color_override("font_color", Color.WHITE)
 	couche.add_child(texte)
 	texte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func etincelles(pos: Vector2) -> void:
+	for i in 10:
+		var point := Polygon2D.new()
+		point.polygon = PackedVector2Array([Vector2(0,-5),Vector2(2,0),Vector2(0,5),Vector2(-2,0)])
+		point.color = Color("ffe392")
+		point.position = pos
+		point.z_index = 9
+		add_child(point)
+		var tween := point.create_tween().set_parallel(true)
+		tween.tween_property(point,"position",pos + Vector2.RIGHT.rotated(i * TAU / 10) * 48,0.38)
+		tween.tween_property(point,"modulate:a",0.0,0.38)
+		tween.chain().tween_callback(point.queue_free)
+
+func secousse() -> void:
+	var tween := create_tween()
+	for x in [-6,5,-3,0]:
+		tween.tween_property(self,"position:x",float(x),0.045)
+
+func accent(label: Label) -> void:
+	label.scale = Vector2.ONE * 1.07
+	label.create_tween().tween_property(label,"scale",Vector2.ONE,0.25)

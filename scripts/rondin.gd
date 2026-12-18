@@ -16,6 +16,19 @@ var coeur: Sprite2D
 
 func _ready() -> void:
 	coeur = get_node_or_null("Coeur")
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = Vector2(80,36) if GameState.difficile else Vector2(80,188)
+	forme.shape = rectangle
+	forme.position = Vector2(0,-74) if GameState.difficile else Vector2.ZERO
+	if GameState.difficile:
+		var bande := ColorRect.new()
+		bande.color = Color(0.95,0.85,0.36,0.52)
+		bande.position = forme.position - rectangle.size / 2
+		bande.size = rectangle.size
+		add_child(bande)
+		if coeur:
+			coeur.position = forme.position
+			coeur.z_index = 1
 
 
 ## Vrai si le point (en coordonnées globales) est dans la zone de marche.

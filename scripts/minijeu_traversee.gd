@@ -56,6 +56,8 @@ func _ready() -> void:
 
 	_preparer_rondins()
 
+	if GameState.difficile:
+		consigne += "\nSeul le bout doré, en haut de chaque rondin, te porte."
 	info.text = titre + "\n\n" + consigne
 	bouton.pressed.connect(_action)
 	_maj_compteur()
@@ -124,6 +126,8 @@ func _physics_process(delta: float) -> void:
 		if rondin.a_coeur():
 			rondin.retirer_coeur()
 			chances = mini(MAX_CHANCES, chances + 1)
+			etincelles(joueur.position)
+			accent(compteur)
 			_jouer_son("bonus")
 	elif dans_leau:
 		repit -= delta
@@ -141,6 +145,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _tomber() -> void:
+	GameState.chutes += 1
+	secousse()
 	chances -= 1
 	_jouer_son("obstacle")
 	eclaboussure.color.a = 0.6
@@ -184,7 +190,7 @@ func _conclure(reussi: bool) -> void:
 	fini.emit(reussi, chances)
 	if reussi:
 		GameState.ajouter_objet("Médaillon")
-		info.text = "Médaillon retrouvé !"
+		info.text = "Rapporte le médaillon au pêcheur !"
 		illustration.texture = load("res://art/medaillon.png")
 		bouton.text = "Continuer"
 	else:
@@ -192,3 +198,8 @@ func _conclure(reussi: bool) -> void:
 		info.text = "La rivière t'a vaincu !\n\n" + consigne
 		bouton.text = "Recommencer"
 	panneau.show()
+	accent(info)
+	if reussi:
+		etincelles(joueur.position)
+	else:
+		secousse()

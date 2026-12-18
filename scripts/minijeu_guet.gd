@@ -42,6 +42,8 @@ func _ready() -> void:
 		musique.stream.loop = true
 	_depart = joueur.position
 
+	preparer_gravier()
+	consigne = "Avance avec → ou Espace. Arrête-toi quand le voleur regarde.\nSur les cailloux, maintiens aussi Maj pour marcher doucement.\nCourir ou rester longtemps fait monter le bruit."
 	info.text = titre + "\n\n" + consigne
 	bouton.pressed.connect(_action)
 	_maj_affichage()
@@ -70,8 +72,10 @@ func _physics_process(delta: float) -> void:
 		_changer_etat()
 
 	var avance := Input.is_action_pressed("droite") or Input.is_physical_key_pressed(KEY_SPACE)
+	var doucement := Input.is_key_pressed(KEY_SHIFT)
+	bruit_du_pas(delta, avance, doucement)
 	if avance:
-		joueur.position.x += vitesse * delta
+		joueur.position.x += vitesse * delta * (0.58 if doucement else 1.0)
 		joueur.frame = 10 + int(Time.get_ticks_msec() / 130.0) % 4
 	else:
 		joueur.frame = 10
@@ -103,6 +107,10 @@ func _changer_etat() -> void:
 
 
 func _reperer() -> void:
+	GameState.alertes += 1
+	secousse()
+	bruit = 0
+	sejour = 0
 	chances -= 1
 	joueur.position = _depart
 	_jouer_son("obstacle")
@@ -133,9 +141,68 @@ func _conclure(reussi: bool) -> void:
 	if reussi:
 		papier.hide()
 		GameState.ajouter_objet("Plan du refuge")
-		info.text = "Papier en main ! Le plan indique le vieux refuge."
+		info.text = "Papier en main ! Rapporte le plan à l’escaladeur."
 		bouton.text = "Continuer"
 	else:
 		info.text = "Le voleur t'a échappé !\n\n" + consigne
 		bouton.text = "Recommencer"
 	panneau.show()
+	accent(info)
+	if reussi:
+		etincelles(joueur.position)
+	else:
+		secousse()
+
+var graviers: Array[float] = []
+var bruit := 0.0
+var sejour := 0.0
+var jauge := ProgressBar.new()
+var crissement := AudioStreamPlayer.new()
+var cadence := 0.0
+
+func preparer_gravier() -> void:
+	graviers.assign([300.,520.,730.,920.] if GameState.difficile else [365.,655.,890.])
+	for x in graviers:
+		for i in 5:
+			var pierre := Sprite2D.new()
+			pierre.texture = preload("res://art/pierre.png")
+			pierre.scale = Vector2.ONE * 0.32
+			pierre.position = Vector2(x-28+i*14,592+(i%2)*8)
+			add_child(pierre)
+			move_child(pierre,joueur.get_index())
+	jauge.position = Vector2(970,30)
+	jauge.size = Vector2(240,22)
+	jauge.show_percentage = false
+	add_child(jauge)
+	var etiquette := Label.new()
+	etiquette.text = "Bruit des pas"
+	etiquette.position = Vector2(970,4)
+	etiquette.add_theme_constant_override("outline_size",5)
+	add_child(etiquette)
+	crissement.stream = preload("res://sons/gravier.wav")
+	add_child(crissement)
+
+func bruit_du_pas(delta: float, avance: bool, doux: bool) -> void:
+	var sur_pierres := false
+	for x in graviers:
+		if absf(joueur.position.x-x) <= 38:
+			sur_pierres = true
+	if sur_pierres:
+		sejour += delta
+		var gain := 11.0 if doux and avance else (100.0 if avance else 21.0)
+		bruit += delta * (gain + sejour * 12) * (1.25 if GameState.difficile else 1.0)
+		cadence -= delta
+		if cadence <= 0:
+			crissement.volume_db = lerpf(-28,-6,clampf(bruit/100,0,1))
+			crissement.play()
+			cadence = 0.24
+		if etat == DOS:
+			chrono -= delta * bruit / 42
+			if bruit >= 75:
+				chrono = 0
+	else:
+		sejour = 0
+		bruit -= delta * 42
+	bruit = clampf(bruit,0,100)
+	jauge.value = bruit
+	jauge.modulate = Color("ff965a") if bruit >= 60 else Color("a8e3bb")

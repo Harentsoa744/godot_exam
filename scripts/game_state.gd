@@ -54,6 +54,8 @@ func a_objet(nom: String) -> bool:
 ## Appelée par un minijeu à sa fin. Pose aussi le drapeau
 ## "minijeu_<nom>_reussi" quand le défi est réussi.
 func enregistrer_minijeu(nom: String, reussi: bool, score: int) -> void:
+	if not reussi:
+		echecs += 1
 	var deja_reussi := minijeu_reussi(nom)
 	minijeux[nom] = {"reussi": reussi or deja_reussi, "score": score}
 	if reussi:
@@ -77,6 +79,9 @@ func drapeau_minijeu(nom: String) -> String:
 # --- Divers -----------------------------------------------------------------
 
 func reinitialiser() -> void:
+	chutes = 0
+	alertes = 0
+	echecs = 0
 	drapeaux.clear()
 	inventaire.clear()
 	minijeux.clear()
@@ -102,3 +107,18 @@ func _creer_actions() -> void:
 			var evenement := InputEventKey.new()
 			evenement.physical_keycode = code as Key
 			InputMap.action_add_event(action, evenement)
+
+var difficile := false
+const PREUVES := {"clicker":"Cage", "esquive":"Médaillon", "runner":"Plan du refuge"}
+var chutes := 0
+var alertes := 0
+var echecs := 0
+
+func points() -> int:
+	var fruits := int(minijeux.get("clicker", {}).get("score", 0))
+	return maxi(0, fruits + maxi(0, 4 - chutes) + maxi(0, 4 - alertes) - echecs)
+
+func medaille() -> String:
+	if points() >= (13 if difficile else 11):
+		return "Or"
+	return "Argent" if points() >= 8 else "Bronze"

@@ -14,15 +14,25 @@ extends Interactif
 
 
 func interagir() -> void:
-	var id := dialogue_id
-	if dialogue_apres != "" and GameState.a_drapeau(drapeau_apres):
-		id = dialogue_apres
-	if id != "":
-		await Dialogue.jouer(id, image)
-		if not GameState.a_drapeau(drapeau_apres):
-			get_parent().lancer_minijeu()
-
-
+	if Dialogue.actif or Transition.occupe:
+		return
+	var defi: String = get_parent().minijeu_nom
+	var preuve: String = GameState.PREUVES[defi]
+	var remise := "remis_" + defi
+	if GameState.a_drapeau(remise):
+		await Dialogue.jouer(dialogue_apres, image)
+	elif GameState.a_objet(preuve):
+		await Dialogue.dire(nom_affiche, "Tu me donnes la preuve : " + preuve + ". Merci !", image)
+		GameState.inventaire.erase(preuve)
+		GameState.poser_drapeau(remise)
+		get_parent()._maj_hud()
+		await Dialogue.jouer(dialogue_apres, image)
+		if defi == "clicker" and GameState.minijeux[defi]["score"] >= (5 if GameState.difficile else 4):
+			GameState.ajouter_objet("Graine de baobab dorée")
+			await Dialogue.dire(nom_affiche, "Tous ces fruits ! Tiens, cette graine de baobab dorée est pour toi. Garde le secret !", image)
+	else:
+		await Dialogue.jouer(dialogue_id, image)
+		get_parent().lancer_minijeu()
 @export var apparence := "marchand"
 @onready var image = load("res://art/" + apparence + ".png")
 var souffle := 0.0

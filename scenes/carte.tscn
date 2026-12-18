@@ -53,16 +53,16 @@ taille = Vector2(120, 68)
 position = Vector2(619, 543)
 destination = "res://scenes/lieu_2_riviere.tscn"
 libelle = "Rivière"
-drapeau_requis = "minijeu_clicker_reussi"
-message_bloque = "Il faut d'abord aider Rado au marché."
+drapeau_requis = "remis_clicker"
+message_bloque = "Rapporte la cage au marchand."
 taille = Vector2(120, 68)
 
 [node name="SortieColline" parent="." unique_id=25655278 instance=ExtResource("3")]
 position = Vector2(1120, 323)
 destination = "res://scenes/lieu_3_colline.tscn"
 libelle = "Colline"
-drapeau_requis = "minijeu_esquive_reussi"
-message_bloque = "Il faut d'abord aider Soa à la rivière."
+drapeau_requis = "remis_esquive"
+message_bloque = "Rapporte le médaillon au pêcheur."
 taille = Vector2(120, 68)
 
 [node name="Joueur" parent="." unique_id=835199064 instance=ExtResource("2")]

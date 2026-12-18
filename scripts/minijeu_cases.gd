@@ -57,6 +57,10 @@ func _ready() -> void:
 		_poser_objet(_case_libre(), FRUITS.pick_random())
 	_maj_compteur()
 
+	preparer_nuit()
+	consigne += "\nAprès 5 s, seule ta lampe éclaire le sol."
+	if GameState.difficile:
+		consigne += " Les planches jaunes vont tomber !"
 	info.text = titre + "\n\n" + consigne
 	bouton.pressed.connect(_action)
 
@@ -88,6 +92,7 @@ func _physics_process(delta: float) -> void:
 	var limite := _origine + Vector2(COLONNES, LIGNES) * TAILLE
 	joueur.position = (joueur.position + direction * vitesse * delta).clamp(_origine + Vector2.ONE, limite - Vector2.ONE)
 	_animer(direction, delta)
+	avancer_nuit(delta)
 
 	# Les planches rouges finissent par tomber.
 	for planche in cases:
@@ -126,6 +131,8 @@ func _ramasser(case_objet: int) -> void:
 	if nom == "cage":
 		_conclure(true)
 		return
+	etincelles(joueur.position)
+	accent(compteur)
 	_jouer_son("bonus")
 	if nom in PREUVES:
 		preuves += 1
@@ -172,8 +179,9 @@ func _conclure(reussi: bool) -> void:
 	GameState.enregistrer_minijeu(nom_minijeu, reussi, fruits)
 	fini.emit(reussi, fruits)
 	if reussi:
+		GameState.ajouter_objet("Cage")
 		GameState.ajouter_objet("Tissu rayé")
-		info.text = "Cage retrouvée ! Un tissu rayé est accroché à la porte."
+		info.text = "Cage retrouvée ! Un tissu rayé est accroché à la porte. Rapporte la cage au marchand."
 		illustration.texture = load("res://art/ouverte.png")
 		bouton.text = "Continuer"
 	else:
@@ -181,3 +189,43 @@ func _conclure(reussi: bool) -> void:
 		info.text = "Tu es tombé !\n\n" + consigne
 		bouton.text = "Recommencer"
 	panneau.show()
+	accent(info)
+	if reussi:
+		etincelles(joueur.position)
+	else:
+		secousse()
+
+var horloge := 0.0
+var prochain_jaune := 4.0
+var vagues := 0
+var nuit := ColorRect.new()
+var lampe := ShaderMaterial.new()
+
+func preparer_nuit() -> void:
+	var shader := Shader.new()
+	shader.code = "shader_type canvas_item; uniform vec2 centre; uniform float rayon; void fragment(){float d=distance(UV*vec2(1280.,720.),centre); COLOR=vec4(0.018,0.014,0.023,smoothstep(rayon-40.,rayon,d));}"
+	lampe.shader = shader
+	lampe.set_shader_parameter("rayon", 170.0 if GameState.difficile else 240.0)
+	nuit.material = lampe
+	nuit.size = Vector2(1280,720)
+	nuit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nuit.z_index = 2
+	compteur.z_index = 3
+	add_child(nuit)
+	nuit.hide()
+
+func avancer_nuit(delta: float) -> void:
+	horloge += delta
+	if horloge >= 5:
+		nuit.show()
+		lampe.set_shader_parameter("centre",joueur.position)
+	if GameState.difficile and horloge >= prochain_jaune and vagues < 5:
+		prochain_jaune += 4
+		vagues += 1
+		var proches: Array[Planche] = []
+		for i in cases.size():
+			var distance_case := joueur.position.distance_to(cases[i].global_position + Vector2(40,40))
+			if distance_case > 85 and distance_case < 158 and cases[i].etat == Planche.INTACTE and not objets.has(i):
+				proches.append(cases[i])
+		if not proches.is_empty():
+			proches.pick_random().avertir()

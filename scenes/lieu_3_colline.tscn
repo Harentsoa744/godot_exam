@@ -52,8 +52,8 @@ position = Vector2(620, 530)
 position = Vector2(649, 165)
 destination = "res://scenes/fin.tscn"
 libelle = "Refuge"
-drapeau_requis = "minijeu_runner_reussi"
-message_bloque = "Retrouve le papier avant d’entrer."
+drapeau_requis = "remis_runner"
+message_bloque = "Rapporte le plan à l’escaladeur."
 taille = Vector2(104, 72)
 
 [node name="Ambiance" type="AudioStreamPlayer" parent="." unique_id=217271806]

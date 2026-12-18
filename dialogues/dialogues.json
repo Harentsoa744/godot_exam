@@ -2,28 +2,31 @@
   "carte_intro": {
     "nom": "Narrateur",
     "lignes": [
+      "Nisy nangalatra gidro* halina. Nisy vavolombelona telo nanaraka ny diany.",
+      "Mialà eo amin’ny toby. Mandehana eny an-tsena amin’ny zana-tsipìka na ZQSD. Manatòna ny mpivarotra ary tsindrio ny Entrée.",
+      "* « gidro » pour « lémurien » et « nanaraka ny diany » pour « ont suivi sa piste » : formulations à vérifier avec un locuteur.",
       "Cette nuit, un lémurien a été volé. Trois témoins ont suivi sa piste.",
       "Tu pars du camp. Rejoins le marché avec les flèches ou ZQSD. Approche le marchand et appuie sur Entrée."
     ]
   },
   "marche_arrivee": {
-    "nom": "Marchand",
+    "nom": "Devinez-qui je suis?",
     "lignes": [
       "Le voleur s’est enfui par ma réserve, au plancher pourri. Retrouve ses affaires, puis sa cage !"
     ]
   },
   "marche_rado": {
-    "nom": "Marchand",
+    "nom": "Devinez-qui je suis?",
     "lignes": [
-      "Le voleur s’est enfui par ma réserve, au plancher pourri. Retrouve ses affaires, puis sa cage !"
+      "Manahoana nareo!Mipetraha",
+      "Enfin… sur une chaise, pas sur mes vieilles planches ! Retrouve la cage et rapporte-la-moi."
     ]
   },
   "marche_rado_apres": {
-    "nom": "Marchand",
+    "nom": "Devinez-qui je suis?",
     "lignes": [
       "Ce tissu rouge à deux rayures jaunes était accroché à la cage. Le porteur a fui vers la rivière."
-    ],
-    "donne_objet": "Tissu rayé"
+    ]
   },
   "riviere_arrivee": {
     "nom": "Pêcheur",
@@ -34,15 +37,14 @@
   "riviere_soa": {
     "nom": "Pêcheur",
     "lignes": [
-      "Le voleur a laissé tomber un médaillon sur l’autre rive. Traverse en sautant de rondin en rondin !"
+      "Le voleur a laissé tomber un médaillon sur l’autre rive. Traverse en sautant de rondin en rondin ! Rapporte-moi le médaillon."
     ]
   },
   "riviere_soa_apres": {
     "nom": "Pêcheur",
     "lignes": [
       "Ce médaillon appartient à la personne que j’ai vue courir vers la colline."
-    ],
-    "donne_objet": "Médaillon"
+    ]
   },
   "colline_arrivee": {
     "nom": "Escaladeur",
@@ -53,14 +55,13 @@
   "colline_tojo": {
     "nom": "Escaladeur",
     "lignes": [
-      "Le voleur monte la garde près d’un papier. Avance seulement quand il a le dos tourné !"
+      "Le voleur monte la garde près d’un papier. Avance seulement quand il a le dos tourné ! Rapporte-moi son plan."
     ]
   },
   "colline_tojo_apres": {
     "nom": "Escaladeur",
     "lignes": [
       "Le papier indique le vieux refuge. Suis le chemin jusqu’à la porte."
-    ],
-    "donne_objet": "Plan du refuge"
+    ]
   }
 }
