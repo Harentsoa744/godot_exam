@@ -1,0 +1,183 @@
+extends Minijeu
+## La réserve du marché : chaque planche touchée devient rouge puis disparaît.
+## Il faut ramasser les trois preuves du voleur, puis atteindre la cage.
+##
+## Tous les éléments visibles sont des nœuds de scenes/minijeux/clicker.tscn :
+##   Decor, Planches (grille de scènes elements/planche.tscn), Objets, Joueur,
+##   Compteur, Panneau (Info, Illustration, Bouton), Musique, Sons.
+
+const COLONNES := 13
+const LIGNES := 7
+const TAILLE := 80.0
+const PREUVES := ["gant", "masque", "levier"]
+const FRUITS := ["banane", "mangue", "tomate", "ananas"]
+const OBJET_SCENE := preload("res://scenes/minijeux/elements/objet_case.tscn")
+
+@export var vitesse := 260.0
+@export var titre := "La réserve du marché"
+@export_multiline var consigne := "Flèches ou ZQSD. Chaque planche touchée devient rouge puis tombe.\nRamasse le gant, le masque et le levier, puis rejoins la cage."
+
+var cases: Array[Planche] = []
+var objets := {}  # numéro de planche -> ObjetCase
+var preuves := 0
+var fruits := 0
+var actif := false
+var animation := 0.0
+var _origine := Vector2.ZERO
+
+@onready var planches: Node2D = $Planches
+@onready var noeud_objets: Node2D = $Objets
+@onready var joueur: Sprite2D = $Joueur
+@onready var compteur: Label = $Compteur
+@onready var panneau: Panel = $Panneau
+@onready var info: Label = $Panneau/Info
+@onready var illustration: Sprite2D = $Panneau/Illustration
+@onready var bouton: Button = $Panneau/Bouton
+@onready var musique: AudioStreamPlayer = $Musique
+
+
+func _ready() -> void:
+	musique.stream.loop = true
+
+	# Les planches sont rangées d'après leur position dans la grille.
+	_origine = planches.position
+	cases.resize(COLONNES * LIGNES)
+	for noeud in planches.get_children():
+		if noeud is Planche:
+			var colonne := int(noeud.position.x / TAILLE)
+			var ligne := int(noeud.position.y / TAILLE)
+			cases[ligne * COLONNES + colonne] = noeud
+
+	# Les preuves sont réparties dans trois coins, les fruits ailleurs.
+	var coins := [0, COLONNES - 1, (LIGNES - 1) * COLONNES, LIGNES * COLONNES - 1]
+	coins.shuffle()
+	for i in PREUVES.size():
+		_poser_objet(coins[i], PREUVES[i])
+	for i in 6:
+		_poser_objet(_case_libre(), FRUITS.pick_random())
+	_maj_compteur()
+
+	info.text = titre + "\n\n" + consigne
+	bouton.pressed.connect(_action)
+
+
+func _action() -> void:
+	if _termine:
+		if GameState.minijeu_reussi(nom_minijeu):
+			bouton.disabled = true
+			retour()
+		else:
+			get_tree().reload_current_scene()
+	else:
+		panneau.hide()
+		actif = true
+		musique.play()
+
+
+## Numéro de la planche située sous une position.
+func _case_sous(pos: Vector2) -> int:
+	var c := Vector2i(((pos - _origine) / TAILLE).floor())
+	c = c.clamp(Vector2i.ZERO, Vector2i(COLONNES - 1, LIGNES - 1))
+	return c.y * COLONNES + c.x
+
+
+func _physics_process(delta: float) -> void:
+	if not actif:
+		return
+	var direction := Input.get_vector("gauche", "droite", "haut", "bas")
+	var limite := _origine + Vector2(COLONNES, LIGNES) * TAILLE
+	joueur.position = (joueur.position + direction * vitesse * delta).clamp(_origine + Vector2.ONE, limite - Vector2.ONE)
+	_animer(direction, delta)
+
+	# Les planches rouges finissent par tomber.
+	for planche in cases:
+		planche.avancer(delta)
+
+	var sous := _case_sous(joueur.position)
+	cases[sous].toucher()
+
+	if cases[sous].etat == Planche.TROU:
+		_conclure(false)
+	elif objets.has(sous):
+		_ramasser(sous)
+
+
+func _poser_objet(case_objet: int, nom: String) -> void:
+	var objet: ObjetCase = OBJET_SCENE.instantiate()
+	objet.configurer(nom)
+	objet.position = _origine + Vector2(case_objet % COLONNES + 0.5, case_objet / COLONNES + 0.5) * TAILLE
+	noeud_objets.add_child(objet)
+	objets[case_objet] = objet
+
+
+## Une planche intacte, sans objet et différente de celle du joueur.
+func _case_libre() -> int:
+	var libres: Array[int] = []
+	for i in cases.size():
+		if cases[i].etat == Planche.INTACTE and not objets.has(i) and i != _case_sous(joueur.position):
+			libres.append(i)
+	return -1 if libres.is_empty() else libres.pick_random()
+
+
+func _ramasser(case_objet: int) -> void:
+	var nom: String = objets[case_objet].nom
+	objets[case_objet].queue_free()
+	objets.erase(case_objet)
+	if nom == "cage":
+		_conclure(true)
+		return
+	_jouer_son("bonus")
+	if nom in PREUVES:
+		preuves += 1
+		if preuves == PREUVES.size():
+			var case_cage := _case_libre()
+			if case_cage >= 0:
+				_poser_objet(case_cage, "cage")
+	else:
+		fruits += 1
+	_maj_compteur()
+
+
+func _maj_compteur() -> void:
+	compteur.text = "Preuves %d / 3     Fruits %d" % [preuves, fruits]
+	if preuves == PREUVES.size():
+		compteur.text += "     Rejoins la cage !"
+
+
+func _jouer_son(nom: String) -> void:
+	get_node("Sons/" + nom).play()
+
+
+## Planche de sprites : une ligne par direction (bas, gauche, droite, haut).
+func _animer(direction: Vector2, delta: float) -> void:
+	var ligne := joueur.frame / 5
+	if direction == Vector2.ZERO:
+		joueur.frame = ligne * 5
+		return
+	if absf(direction.x) > absf(direction.y):
+		ligne = 2 if direction.x > 0 else 1
+	else:
+		ligne = 0 if direction.y > 0 else 3
+	animation += delta * 8.0
+	joueur.frame = ligne * 5 + int(animation) % 4
+
+
+func _conclure(reussi: bool) -> void:
+	if _termine:
+		return
+	_termine = true
+	actif = false
+	musique.stop()
+	_jouer_son("victoire_marche" if reussi else "echec")
+	GameState.enregistrer_minijeu(nom_minijeu, reussi, fruits)
+	fini.emit(reussi, fruits)
+	if reussi:
+		GameState.ajouter_objet("Tissu rayé")
+		info.text = "Cage retrouvée ! Un tissu rayé est accroché à la porte."
+		illustration.texture = load("res://art/ouverte.png")
+		bouton.text = "Continuer"
+	else:
+		joueur.hide()
+		info.text = "Tu es tombé !\n\n" + consigne
+		bouton.text = "Recommencer"
+	panneau.show()

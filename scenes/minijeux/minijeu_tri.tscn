@@ -1,0 +1,80 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeu_tri.gd" id="1"]
+
+[node name="MinijeuTri" type="Node2D"]
+script = ExtResource("1")
+nom_minijeu = "tri_test"
+
+[node name="Info" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24
+offset_top = 16
+offset_right = 924
+offset_bottom = 56
+theme_override_colors/font_color = Color(0.1333, 0.1804, 0.4627, 1)
+theme_override_font_sizes/font_size = 26
+
+[node name="BacGauche" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 120
+offset_top = 400
+offset_right = 440
+offset_bottom = 640
+color = Color(0.4627, 0.7176, 0.1608, 1.00)
+
+[node name="Libelle" type="Label" parent="BacGauche"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 320
+offset_bottom = 240
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Mûrs"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BacDroit" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 840
+offset_top = 400
+offset_right = 1160
+offset_bottom = 640
+color = Color(0.7529, 0.2235, 0.1686, 1.00)
+
+[node name="Libelle" type="Label" parent="BacDroit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 320
+offset_bottom = 240
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Abîmés"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Objet" type="Node2D" parent="."]
+position = Vector2(640, 250)
+
+[node name="Cercle" type="Polygon2D" parent="Objet"]
+color = Color(0.4627, 0.7176, 0.1608, 1.00)
+polygon = PackedVector2Array(90.0, 0.0, 89.23, 11.75, 86.93, 23.29, 83.15, 34.44, 77.94, 45.0, 71.4, 54.79, 63.64, 63.64, 54.79, 71.4, 45.0, 77.94, 34.44, 83.15, 23.29, 86.93, 11.75, 89.23, 0.0, 90.0, -11.75, 89.23, -23.29, 86.93, -34.44, 83.15, -45.0, 77.94, -54.79, 71.4, -63.64, 63.64, -71.4, 54.79, -77.94, 45.0, -83.15, 34.44, -86.93, 23.29, -89.23, 11.75, -90.0, 0.0, -89.23, -11.75, -86.93, -23.29, -83.15, -34.44, -77.94, -45.0, -71.4, -54.79, -63.64, -63.64, -54.79, -71.4, -45.0, -77.94, -34.44, -83.15, -23.29, -86.93, -11.75, -89.23, -0.0, -90.0, 11.75, -89.23, 23.29, -86.93, 34.44, -83.15, 45.0, -77.94, 54.79, -71.4, 63.64, -63.64, 71.4, -54.79, 77.94, -45.0, 83.15, -34.44, 86.93, -23.29, 89.23, -11.75)
+
+[node name="Tache" type="Polygon2D" parent="Objet"]
+position = Vector2(26, -20)
+color = Color(0.7529, 0.2235, 0.1686, 1.00)
+polygon = PackedVector2Array(22.0, 0.0, 21.25, 5.69, 19.05, 11.0, 15.56, 15.56, 11.0, 19.05, 5.69, 21.25, 0.0, 22.0, -5.69, 21.25, -11.0, 19.05, -15.56, 15.56, -19.05, 11.0, -21.25, 5.69, -22.0, 0.0, -21.25, -5.69, -19.05, -11.0, -15.56, -15.56, -11.0, -19.05, -5.69, -21.25, -0.0, -22.0, 5.69, -21.25, 11.0, -19.05, 15.56, -15.56, 19.05, -11.0, 21.25, -5.69)
+
+[node name="Aide" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 660
+offset_right = 1280
+offset_bottom = 700
+theme_override_colors/font_color = Color(0.1333, 0.1804, 0.4627, 1)
+theme_override_font_sizes/font_size = 24
+text = "Gauche / droite  (ou Q / D)"
+horizontal_alignment = 1
+vertical_alignment = 1

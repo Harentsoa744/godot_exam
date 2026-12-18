@@ -1,0 +1,201 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeu_traversee.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/fond_esquive.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/medaillon.png" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/minijeux/elements/rondin.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://art/explorateur.png" id="5"]
+[ext_resource type="AudioStream" path="res://sons/planches.mp3" id="6"]
+[ext_resource type="AudioStream" path="res://sons/bonus.wav" id="7"]
+[ext_resource type="AudioStream" path="res://sons/obstacle.wav" id="8"]
+[ext_resource type="AudioStream" path="res://sons/victoire.wav" id="9"]
+[ext_resource type="AudioStream" path="res://sons/echec.wav" id="10"]
+
+[node name="Traversee" type="Node2D"]
+script = ExtResource("1")
+nom_minijeu = "esquive"
+
+[node name="Decor" type="Sprite2D" parent="."]
+centered = false
+texture = ExtResource("2")
+
+[node name="Medaillon" type="Sprite2D" parent="."]
+position = Vector2(1185, 360)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3")
+
+[node name="Voies" type="Node2D" parent="."]
+
+[node name="Voie1" type="Node2D" parent="Voies"]
+position = Vector2(205, 0)
+
+[node name="Rondin1" parent="Voies/Voie1" instance=ExtResource("4")]
+position = Vector2(0, -150)
+
+[node name="Rondin2" parent="Voies/Voie1" instance=ExtResource("4")]
+position = Vector2(0, 190)
+
+[node name="Rondin3" parent="Voies/Voie1" instance=ExtResource("4")]
+position = Vector2(0, 530)
+
+[node name="Voie2" type="Node2D" parent="Voies"]
+position = Vector2(320, 0)
+
+[node name="Rondin1" parent="Voies/Voie2" instance=ExtResource("4")]
+position = Vector2(0, -150)
+
+[node name="Rondin2" parent="Voies/Voie2" instance=ExtResource("4")]
+position = Vector2(0, 190)
+
+[node name="Rondin3" parent="Voies/Voie2" instance=ExtResource("4")]
+position = Vector2(0, 530)
+
+[node name="Voie3" type="Node2D" parent="Voies"]
+position = Vector2(435, 0)
+
+[node name="Rondin1" parent="Voies/Voie3" instance=ExtResource("4")]
+position = Vector2(0, -150)
+
+[node name="Rondin2" parent="Voies/Voie3" instance=ExtResource("4")]
+position = Vector2(0, 190)
+
+[node name="Rondin3" parent="Voies/Voie3" instance=ExtResource("4")]
+position = Vector2(0, 530)
+
+[node name="Voie4" type="Node2D" parent="Voies"]
+position = Vector2(550, 0)
+
+[node name="Rondin1" parent="Voies/Voie4" instance=ExtResource("4")]
+position = Vector2(0, -150)
+
+[node name="Rondin2" parent="Voies/Voie4" instance=ExtResource("4")]
+position = Vector2(0, 190)
+
+[node name="Rondin3" parent="Voies/Voie4" instance=ExtResource("4")]
+position = Vector2(0, 530)
+
+[node name="Voie5" type="Node2D" parent="Voies"]
+position = Vector2(665, 0)
+
+[node name="Rondin1" parent="Voies/Voie5" instance=ExtResource("4")]
+position = Vector2(0, -150)
+
+[node name="Rondin2" parent="Voies/Voie5" instance=ExtResource("4")]
+position = Vector2(0, 190)
+
+[node name="Rondin3" parent="Voies/Voie5" instance=ExtResource("4")]
+position = Vector2(0, 530)
+
+[node name="Voie6" type="Node2D" parent="Voies"]
+position = Vector2(780, 0)
+
+[node name="Rondin1" parent="Voies/Voie6" instance=ExtResource("4")]
+position = Vector2(0, -150)
+
+[node name="Rondin2" parent="Voies/Voie6" instance=ExtResource("4")]
+position = Vector2(0, 190)
+
+[node name="Rondin3" parent="Voies/Voie6" instance=ExtResource("4")]
+position = Vector2(0, 530)
+
+[node name="Voie7" type="Node2D" parent="Voies"]
+position = Vector2(895, 0)
+
+[node name="Rondin1" parent="Voies/Voie7" instance=ExtResource("4")]
+position = Vector2(0, -150)
+
+[node name="Rondin2" parent="Voies/Voie7" instance=ExtResource("4")]
+position = Vector2(0, 190)
+
+[node name="Rondin3" parent="Voies/Voie7" instance=ExtResource("4")]
+position = Vector2(0, 530)
+
+[node name="Voie8" type="Node2D" parent="Voies"]
+position = Vector2(1010, 0)
+
+[node name="Rondin1" parent="Voies/Voie8" instance=ExtResource("4")]
+position = Vector2(0, -150)
+
+[node name="Rondin2" parent="Voies/Voie8" instance=ExtResource("4")]
+position = Vector2(0, 190)
+
+[node name="Rondin3" parent="Voies/Voie8" instance=ExtResource("4")]
+position = Vector2(0, 530)
+
+[node name="Joueur" type="Sprite2D" parent="."]
+position = Vector2(70, 360)
+offset = Vector2(0, -20)
+texture = ExtResource("5")
+hframes = 5
+vframes = 4
+frame = 10
+
+[node name="Eclaboussure" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+z_index = 4
+mouse_filter = 2
+color = Color(0.7, 0.85, 1, 0)
+
+[node name="Compteur" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24
+offset_top = 16
+offset_right = 724
+offset_bottom = 62
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+
+[node name="Panneau" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 185
+offset_top = 174
+offset_right = 1095
+offset_bottom = 514
+z_index = 5
+
+[node name="Info" type="Label" parent="Panneau"]
+layout_mode = 0
+offset_left = 25
+offset_top = 24
+offset_right = 885
+offset_bottom = 194
+theme_override_font_sizes/font_size = 24
+text = "La traversée\n\nFlèches ou ZQSD. Saute de rondin en rondin pour rejoindre le médaillon.\nL'eau te fait reculer. Les cœurs donnent une chance. Tu as 90 secondes."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Illustration" type="Sprite2D" parent="Panneau"]
+position = Vector2(455, 215)
+
+[node name="Bouton" type="Button" parent="Panneau"]
+layout_mode = 0
+offset_left = 345
+offset_top = 270
+offset_right = 565
+offset_bottom = 320
+text = "Commencer"
+focus_mode = 0
+
+[node name="Musique" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6")
+volume_db = -10.0
+
+[node name="Sons" type="Node" parent="."]
+
+[node name="bonus" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("7")
+
+[node name="obstacle" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("8")
+
+[node name="victoire" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("9")
+
+[node name="echec" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("10")

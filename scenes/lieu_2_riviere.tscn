@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bplah6013v2hv"]
+
+[ext_resource type="Script" uid="uid://qv1bw5kob38d" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://c77jaulpsdvmf" path="res://art/riviere.png" id="fond"]
+[ext_resource type="AudioStream" uid="uid://y5wy6uwa2k0k" path="res://sons/riviere.wav" id="son_riviere"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wstwd"]
+size = Vector2(542.5, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gp3ll"]
+size = Vector2(105.5, 38.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c142p"]
+size = Vector2(611, 126)
+
+[node name="LieuRiviere" type="Node2D" unique_id=1695260713]
+script = ExtResource("1")
+nom_lieu = "riviere"
+titre = "La rivière"
+couleur_fond = Color(0.839, 0.918, 0.949, 1)
+minijeu_scene = "res://scenes/minijeux/esquive.tscn"
+minijeu_nom = "esquive"
+
+[node name="Decor" type="Sprite2D" parent="." unique_id=952765175]
+z_index = -10
+texture = ExtResource("fond")
+centered = false
+
+[node name="Depart" type="Marker2D" parent="." unique_id=1986809599]
+position = Vector2(600, 505)
+
+[node name="Retour" parent="." unique_id=1966079094 instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisRiviere"
+libelle = "Retour à la carte"
+taille = Vector2(260, 90)
+
+[node name="PnjSoa" parent="." unique_id=47492794 instance=ExtResource("3")]
+position = Vector2(695, 206)
+nom_affiche = "Soa"
+dialogue_id = "riviere_soa"
+dialogue_apres = "riviere_soa_apres"
+drapeau_apres = "minijeu_esquive_reussi"
+couleur = Color(0.18, 0.525, 0.671, 1)
+apparence = "pecheur"
+
+[node name="Joueur" parent="." unique_id=1772433377 instance=ExtResource("2")]
+position = Vector2(600, 505)
+
+[node name="Ambiance" type="AudioStreamPlayer" parent="." unique_id=1470334183]
+stream = ExtResource("son_riviere")
+autoplay = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1799278827]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1874283373]
+position = Vector2(263.75, 359)
+shape = SubResource("RectangleShape2D_wstwd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1974466164]
+position = Vector2(225, 434)
+shape = SubResource("RectangleShape2D_gp3ll")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=815208149]
+position = Vector2(814, 299)
+shape = SubResource("RectangleShape2D_gp3ll")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=2007198446]
+position = Vector2(1208, 263)
+shape = SubResource("RectangleShape2D_gp3ll")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1067076520]
+position = Vector2(477, 414.00003)
+rotation = 1.6657629
+shape = SubResource("RectangleShape2D_gp3ll")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1567574839]
+position = Vector2(1038, 443)
+shape = SubResource("RectangleShape2D_gp3ll")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=565683998]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1635144692]
+position = Vector2(960.5, 362)
+shape = SubResource("RectangleShape2D_c142p")

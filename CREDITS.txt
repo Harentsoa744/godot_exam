@@ -1,0 +1,3 @@
+Projet de départ et modèles pédagogiques : supports Godot fournis pour le cours Design et programmation.
+Visuels : images.zip fourni pour Petit explorateur de Madagascar, illustrations générées avec ChatGPT et adaptées pour Godot.
+Effets sonores : synthèse originale pour ce projet.

@@ -1,0 +1,66 @@
+{
+  "carte_intro": {
+    "nom": "Narrateur",
+    "lignes": [
+      "Cette nuit, un lémurien a été volé. Trois témoins ont suivi sa piste.",
+      "Tu pars du camp. Rejoins le marché avec les flèches ou ZQSD. Approche le marchand et appuie sur Entrée."
+    ]
+  },
+  "marche_arrivee": {
+    "nom": "Marchand",
+    "lignes": [
+      "Le voleur s’est enfui par ma réserve, au plancher pourri. Retrouve ses affaires, puis sa cage !"
+    ]
+  },
+  "marche_rado": {
+    "nom": "Marchand",
+    "lignes": [
+      "Le voleur s’est enfui par ma réserve, au plancher pourri. Retrouve ses affaires, puis sa cage !"
+    ]
+  },
+  "marche_rado_apres": {
+    "nom": "Marchand",
+    "lignes": [
+      "Ce tissu rouge à deux rayures jaunes était accroché à la cage. Le porteur a fui vers la rivière."
+    ],
+    "donne_objet": "Tissu rayé"
+  },
+  "riviere_arrivee": {
+    "nom": "Pêcheur",
+    "lignes": [
+      "Le voleur a laissé tomber un médaillon sur l’autre rive. Traverse en sautant de rondin en rondin !"
+    ]
+  },
+  "riviere_soa": {
+    "nom": "Pêcheur",
+    "lignes": [
+      "Le voleur a laissé tomber un médaillon sur l’autre rive. Traverse en sautant de rondin en rondin !"
+    ]
+  },
+  "riviere_soa_apres": {
+    "nom": "Pêcheur",
+    "lignes": [
+      "Ce médaillon appartient à la personne que j’ai vue courir vers la colline."
+    ],
+    "donne_objet": "Médaillon"
+  },
+  "colline_arrivee": {
+    "nom": "Escaladeur",
+    "lignes": [
+      "Le voleur monte la garde près d’un papier. Avance seulement quand il a le dos tourné !"
+    ]
+  },
+  "colline_tojo": {
+    "nom": "Escaladeur",
+    "lignes": [
+      "Le voleur monte la garde près d’un papier. Avance seulement quand il a le dos tourné !"
+    ]
+  },
+  "colline_tojo_apres": {
+    "nom": "Escaladeur",
+    "lignes": [
+      "Le papier indique le vieux refuge. Suis le chemin jusqu’à la porte."
+    ],
+    "donne_objet": "Plan du refuge"
+  }
+}

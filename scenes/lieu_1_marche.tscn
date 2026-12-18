@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://b4el3gof8lwfb"]
+
+[ext_resource type="Script" uid="uid://qv1bw5kob38d" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cyp72dktiy6h0" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://kr0dmwrw1sfk" path="res://art/marche.png" id="fond"]
+[ext_resource type="AudioStream" uid="uid://d1aq35mgwk3si" path="res://sons/marche.mp3" id="son_marche"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ny41k"]
+size = Vector2(318, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gp3ll"]
+size = Vector2(215.5, 168)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c142p"]
+size = Vector2(384, 113.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wstwd"]
+size = Vector2(218.5, 256)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxm4h"]
+size = Vector2(696, 309)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeqnp"]
+size = Vector2(398, 210)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yy3p8"]
+size = Vector2(480, 308.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gg656"]
+size = Vector2(160, 130)
+
+[node name="LieuMarche" type="Node2D" unique_id=684508456]
+script = ExtResource("1")
+nom_lieu = "marche"
+titre = "Le marché"
+couleur_fond = Color(0.961, 0.902, 0.784, 1)
+minijeu_scene = "res://scenes/minijeux/clicker.tscn"
+minijeu_nom = "clicker"
+
+[node name="Decor" type="Sprite2D" parent="." unique_id=1574800884]
+z_index = -10
+texture = ExtResource("fond")
+centered = false
+
+[node name="Depart" type="Marker2D" parent="." unique_id=1309756938]
+position = Vector2(540, 520)
+
+[node name="Retour" parent="." unique_id=1992572405 instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisMarche"
+libelle = "Retour à la carte"
+taille = Vector2(260, 90)
+
+[node name="PnjRado" parent="." unique_id=458889468 instance=ExtResource("3")]
+position = Vector2(360, 425)
+nom_affiche = "Rado"
+dialogue_id = "marche_rado"
+dialogue_apres = "marche_rado_apres"
+drapeau_apres = "minijeu_clicker_reussi"
+couleur = Color(0.894, 0.341, 0.18, 1)
+
+[node name="Joueur" parent="." unique_id=164664048 instance=ExtResource("2")]
+position = Vector2(540, 520)
+
+[node name="Ambiance" type="AudioStreamPlayer" parent="." unique_id=977840454]
+stream = ExtResource("son_marche")
+autoplay = true
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=56969509]
+position = Vector2(322, 133)
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1430914555]
+position = Vector2(780, 488)
+shape = SubResource("RectangleShape2D_ny41k")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D6" unique_id=779917705]
+position = Vector2(-200.75, 281)
+shape = SubResource("RectangleShape2D_gp3ll")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1618934170]
+position = Vector2(-127, 479.75)
+shape = SubResource("RectangleShape2D_c142p")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1877892065]
+position = Vector2(510.75, 246)
+shape = SubResource("RectangleShape2D_wstwd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D6" unique_id=849548347]
+shape = SubResource("RectangleShape2D_cxm4h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=2117919026]
+position = Vector2(387, -66)
+shape = SubResource("RectangleShape2D_qeqnp")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D6" unique_id=488867692]
+position = Vector2(891, 15.25)
+shape = SubResource("RectangleShape2D_yy3p8")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1639213042]
+position = Vector2(766, 278)
+shape = SubResource("RectangleShape2D_gg656")

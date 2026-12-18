@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://blc3eeovdurxu"]
+
+[ext_resource type="Script" uid="uid://qv1bw5kob38d" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cyp72dktiy6h0" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://vqcpdfbfvjxp" path="res://art/colline.png" id="fond"]
+[ext_resource type="AudioStream" uid="uid://d1aq35mgwk3si" path="res://sons/marche.mp3" id="son_marche"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wstwd"]
+size = Vector2(474.5, 738)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c142p"]
+size = Vector2(105.5, 82)
+
+[node name="LieuColline" type="Node2D" unique_id=1248270454]
+script = ExtResource("1")
+nom_lieu = "colline"
+titre = "La colline"
+couleur_fond = Color(0.882, 0.922, 0.796, 1)
+minijeu_scene = "res://scenes/minijeux/runner.tscn"
+minijeu_nom = "runner"
+
+[node name="Decor" type="Sprite2D" parent="." unique_id=936399582]
+z_index = -10
+texture = ExtResource("fond")
+centered = false
+
+[node name="Depart" type="Marker2D" parent="." unique_id=408868913]
+position = Vector2(620, 530)
+
+[node name="Retour" parent="." unique_id=1322340015 instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisColline"
+libelle = "Retour à la carte"
+taille = Vector2(260, 90)
+
+[node name="PnjTojo" parent="." unique_id=452061356 instance=ExtResource("3")]
+position = Vector2(670, 315)
+nom_affiche = "Tojo"
+dialogue_id = "colline_tojo"
+dialogue_apres = "colline_tojo_apres"
+drapeau_apres = "minijeu_runner_reussi"
+couleur = Color(0.478, 0.306, 0.671, 1)
+apparence = "exaladeur"
+
+[node name="Joueur" parent="." unique_id=1570850513 instance=ExtResource("2")]
+position = Vector2(620, 530)
+
+[node name="Refuge" parent="." unique_id=920826408 instance=ExtResource("4")]
+position = Vector2(649, 165)
+destination = "res://scenes/fin.tscn"
+libelle = "Refuge"
+drapeau_requis = "minijeu_runner_reussi"
+message_bloque = "Retrouve le papier avant d’entrer."
+taille = Vector2(104, 72)
+
+[node name="Ambiance" type="AudioStreamPlayer" parent="." unique_id=217271806]
+stream = ExtResource("son_marche")
+autoplay = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=144436232]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1453471043]
+position = Vector2(237.75, 362)
+shape = SubResource("RectangleShape2D_wstwd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=163204672]
+position = Vector2(1048, 362)
+shape = SubResource("RectangleShape2D_wstwd")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=2026284429]
+position = Vector2(746.25, 557)
+shape = SubResource("RectangleShape2D_c142p")

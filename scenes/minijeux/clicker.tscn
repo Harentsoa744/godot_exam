@@ -1,0 +1,367 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeu_cases.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/fond_cases.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/minijeux/elements/planche.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://art/explorateur.png" id="4"]
+[ext_resource type="AudioStream" path="res://sons/planches.mp3" id="5"]
+[ext_resource type="AudioStream" path="res://sons/bonus.wav" id="6"]
+[ext_resource type="AudioStream" path="res://sons/echec.wav" id="7"]
+[ext_resource type="AudioStream" path="res://sons/victoire_marche.wav" id="8"]
+
+[node name="Cases" type="Node2D"]
+script = ExtResource("1")
+nom_minijeu = "clicker"
+
+[node name="Decor" type="Sprite2D" parent="."]
+centered = false
+texture = ExtResource("2")
+
+[node name="Planches" type="Node2D" parent="."]
+position = Vector2(120, 104)
+
+[node name="Vide" type="ColorRect" parent="Planches"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1040
+offset_bottom = 560
+color = Color(0.1412, 0.0863, 0.0588, 1.00)
+
+[node name="P_0_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(0, 0)
+
+[node name="P_1_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(80, 0)
+
+[node name="P_2_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(160, 0)
+
+[node name="P_3_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(240, 0)
+
+[node name="P_4_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(320, 0)
+
+[node name="P_5_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(400, 0)
+
+[node name="P_6_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(480, 0)
+
+[node name="P_7_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(560, 0)
+
+[node name="P_8_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(640, 0)
+
+[node name="P_9_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(720, 0)
+
+[node name="P_10_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(800, 0)
+
+[node name="P_11_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(880, 0)
+
+[node name="P_12_0" parent="Planches" instance=ExtResource("3")]
+position = Vector2(960, 0)
+
+[node name="P_0_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(0, 80)
+
+[node name="P_1_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(80, 80)
+
+[node name="P_2_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(160, 80)
+
+[node name="P_3_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(240, 80)
+
+[node name="P_4_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(320, 80)
+
+[node name="P_5_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(400, 80)
+
+[node name="P_6_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(480, 80)
+
+[node name="P_7_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(560, 80)
+
+[node name="P_8_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(640, 80)
+
+[node name="P_9_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(720, 80)
+
+[node name="P_10_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(800, 80)
+
+[node name="P_11_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(880, 80)
+
+[node name="P_12_1" parent="Planches" instance=ExtResource("3")]
+position = Vector2(960, 80)
+
+[node name="P_0_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(0, 160)
+
+[node name="P_1_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(80, 160)
+
+[node name="P_2_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(160, 160)
+
+[node name="P_3_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(240, 160)
+
+[node name="P_4_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(320, 160)
+
+[node name="P_5_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(400, 160)
+
+[node name="P_6_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(480, 160)
+
+[node name="P_7_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(560, 160)
+
+[node name="P_8_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(640, 160)
+
+[node name="P_9_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(720, 160)
+
+[node name="P_10_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(800, 160)
+
+[node name="P_11_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(880, 160)
+
+[node name="P_12_2" parent="Planches" instance=ExtResource("3")]
+position = Vector2(960, 160)
+
+[node name="P_0_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(0, 240)
+
+[node name="P_1_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(80, 240)
+
+[node name="P_2_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(160, 240)
+
+[node name="P_3_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(240, 240)
+
+[node name="P_4_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(320, 240)
+
+[node name="P_5_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(400, 240)
+
+[node name="P_6_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(480, 240)
+
+[node name="P_7_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(560, 240)
+
+[node name="P_8_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(640, 240)
+
+[node name="P_9_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(720, 240)
+
+[node name="P_10_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(800, 240)
+
+[node name="P_11_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(880, 240)
+
+[node name="P_12_3" parent="Planches" instance=ExtResource("3")]
+position = Vector2(960, 240)
+
+[node name="P_0_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(0, 320)
+
+[node name="P_1_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(80, 320)
+
+[node name="P_2_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(160, 320)
+
+[node name="P_3_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(240, 320)
+
+[node name="P_4_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(320, 320)
+
+[node name="P_5_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(400, 320)
+
+[node name="P_6_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(480, 320)
+
+[node name="P_7_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(560, 320)
+
+[node name="P_8_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(640, 320)
+
+[node name="P_9_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(720, 320)
+
+[node name="P_10_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(800, 320)
+
+[node name="P_11_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(880, 320)
+
+[node name="P_12_4" parent="Planches" instance=ExtResource("3")]
+position = Vector2(960, 320)
+
+[node name="P_0_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(0, 400)
+
+[node name="P_1_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(80, 400)
+
+[node name="P_2_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(160, 400)
+
+[node name="P_3_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(240, 400)
+
+[node name="P_4_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(320, 400)
+
+[node name="P_5_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(400, 400)
+
+[node name="P_6_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(480, 400)
+
+[node name="P_7_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(560, 400)
+
+[node name="P_8_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(640, 400)
+
+[node name="P_9_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(720, 400)
+
+[node name="P_10_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(800, 400)
+
+[node name="P_11_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(880, 400)
+
+[node name="P_12_5" parent="Planches" instance=ExtResource("3")]
+position = Vector2(960, 400)
+
+[node name="P_0_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(0, 480)
+
+[node name="P_1_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(80, 480)
+
+[node name="P_2_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(160, 480)
+
+[node name="P_3_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(240, 480)
+
+[node name="P_4_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(320, 480)
+
+[node name="P_5_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(400, 480)
+
+[node name="P_6_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(480, 480)
+
+[node name="P_7_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(560, 480)
+
+[node name="P_8_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(640, 480)
+
+[node name="P_9_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(720, 480)
+
+[node name="P_10_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(800, 480)
+
+[node name="P_11_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(880, 480)
+
+[node name="P_12_6" parent="Planches" instance=ExtResource("3")]
+position = Vector2(960, 480)
+
+[node name="Objets" type="Node2D" parent="."]
+
+[node name="Joueur" type="Sprite2D" parent="."]
+position = Vector2(640, 384)
+offset = Vector2(0, -24)
+texture = ExtResource("4")
+hframes = 5
+vframes = 4
+
+[node name="Compteur" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24
+offset_top = 16
+offset_right = 724
+offset_bottom = 62
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+
+[node name="Panneau" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 185
+offset_top = 174
+offset_right = 1095
+offset_bottom = 534
+z_index = 5
+
+[node name="Info" type="Label" parent="Panneau"]
+layout_mode = 0
+offset_left = 25
+offset_top = 24
+offset_right = 885
+offset_bottom = 174
+theme_override_font_sizes/font_size = 24
+text = "La réserve du marché\n\nFlèches ou ZQSD. Chaque planche touchée devient rouge puis tombe.\nRamasse le gant, le masque et le levier, puis rejoins la cage."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Illustration" type="Sprite2D" parent="Panneau"]
+position = Vector2(455, 220)
+
+[node name="Bouton" type="Button" parent="Panneau"]
+layout_mode = 0
+offset_left = 345
+offset_top = 285
+offset_right = 565
+offset_bottom = 335
+text = "Commencer"
+
+[node name="Musique" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5")
+volume_db = -10.0
+
+[node name="Sons" type="Node" parent="."]
+
+[node name="bonus" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("6")
+
+[node name="echec" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("7")
+
+[node name="victoire_marche" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("8")

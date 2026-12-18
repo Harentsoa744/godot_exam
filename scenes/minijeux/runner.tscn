@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeu_guet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/fond_runner.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/papier.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/voleur.png" id="4"]
+[ext_resource type="Texture2D" path="res://art/explorateur.png" id="5"]
+[ext_resource type="AudioStream" path="res://sons/planches.mp3" id="6"]
+[ext_resource type="AudioStream" path="res://sons/obstacle.wav" id="7"]
+[ext_resource type="AudioStream" path="res://sons/victoire.wav" id="8"]
+[ext_resource type="AudioStream" path="res://sons/echec.wav" id="9"]
+
+[node name="Guet" type="Node2D"]
+script = ExtResource("1")
+nom_minijeu = "runner"
+
+[node name="Decor" type="Sprite2D" parent="."]
+centered = false
+texture = ExtResource("2")
+
+[node name="Papier" type="Sprite2D" parent="."]
+position = Vector2(1105, 590)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3")
+
+[node name="Voleur" type="Sprite2D" parent="."]
+position = Vector2(1170, 565)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4")
+hframes = 5
+vframes = 4
+frame = 10
+
+[node name="Joueur" type="Sprite2D" parent="."]
+position = Vector2(100, 565)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5")
+hframes = 5
+vframes = 4
+frame = 10
+
+[node name="SignalAlerte" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1145
+offset_top = 420
+offset_right = 1265
+offset_bottom = 530
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 72
+
+[node name="Compteur" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24
+offset_top = 16
+offset_right = 724
+offset_bottom = 62
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+
+[node name="Panneau" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 185
+offset_top = 174
+offset_right = 1095
+offset_bottom = 474
+z_index = 5
+
+[node name="Info" type="Label" parent="Panneau"]
+layout_mode = 0
+offset_left = 25
+offset_top = 24
+offset_right = 885
+offset_bottom = 204
+theme_override_font_sizes/font_size = 24
+text = "Le guet\n\nMaintiens Espace, D ou → pour avancer. Lâche quand le voleur se retourne.\nPrends le papier avant 40 secondes. Tu as 3 chances."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Bouton" type="Button" parent="Panneau"]
+layout_mode = 0
+offset_left = 345
+offset_top = 225
+offset_right = 565
+offset_bottom = 275
+text = "Commencer"
+focus_mode = 0
+
+[node name="Musique" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6")
+volume_db = -10.0
+
+[node name="Sons" type="Node" parent="."]
+
+[node name="obstacle" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("7")
+
+[node name="victoire" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("8")
+
+[node name="echec" type="AudioStreamPlayer" parent="Sons"]
+stream = ExtResource("9")

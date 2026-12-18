@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dxxdcmu86wafs"]
+
+[ext_resource type="Script" uid="uid://cdbqp55tcrcp6" path="res://scripts/rondin.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://rrv4lhsmc5po" path="res://art/rondin.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cjeevyf8kfxfe" path="res://art/coeur.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(86, 36)
+
+[node name="Rondin" type="Node2D" unique_id=367943067]
+script = ExtResource("1")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1566567266]
+rotation = 1.5708
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+
+[node name="Coeur" type="Sprite2D" parent="." unique_id=189330475]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3")
+
+[node name="ZoneMarche" type="Area2D" parent="." unique_id=667633083]
+monitoring = false
+monitorable = false
+
+[node name="Forme" type="CollisionShape2D" parent="ZoneMarche" unique_id=991486889]
+position = Vector2(-4, -74)
+shape = SubResource("1")
